@@ -5,134 +5,315 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>1001 причина ❤️</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
         body {
-            background: linear-gradient(145deg, #0d0b1a, #1b1236, #281d47);
-            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: linear-gradient(145deg, #1a1030, #2d1a4a, #1f1440);
+            font-family: 'Segoe UI', 'Georgia', serif;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
+            position: relative;
         }
+
+        /* ===== МЯГКИЙ ФОНОВЫЙ СВЕЧЕНИЕ ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -30%;
+            left: -30%;
+            width: 160%;
+            height: 160%;
+            background: radial-gradient(ellipse at 30% 20%, rgba(255, 138, 172, 0.06) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(192, 132, 252, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
         .container {
             background: rgba(255, 255, 255, 0.04);
-            backdrop-filter: blur(14px);
-            border-radius: 40px;
+            backdrop-filter: blur(16px);
+            border-radius: 48px;
             padding: 40px 30px;
             max-width: 880px;
             width: 100%;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.05);
             text-align: center;
+            position: relative;
+            z-index: 1;
         }
-        .tabs {
+
+        /* ===== МОДАЛЬНОЕ ОКНО ===== */
+        .music-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 10, 30, 0.75);
+            backdrop-filter: blur(14px);
             display: flex;
-            gap: 8px;
             justify-content: center;
-            margin-bottom: 24px;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.6s ease;
+        }
+        .music-overlay.hidden {
+            display: none;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .music-box {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(24px);
+            border-radius: 40px;
+            padding: 50px 40px;
+            max-width: 480px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5),
+                        inset 0 0 80px rgba(255, 138, 172, 0.02);
+            animation: gentlePulse 4s ease-in-out infinite;
+        }
+        .music-box .icon {
+            font-size: 3.5rem;
+            margin-bottom: 12px;
+            display: block;
+            animation: gentlePulse 3s ease-in-out infinite;
+        }
+        .music-box h2 {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.3rem;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            line-height: 1.8;
+            margin-bottom: 28px;
+            font-style: italic;
+        }
+        .music-box h2 span {
+            background: linear-gradient(135deg, #ff8aac, #c084fc);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .music-box .btn-group {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
             flex-wrap: wrap;
         }
-        .tab-btn {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            color: rgba(255, 255, 255, 0.4);
-            padding: 10px 24px;
+        .music-box .btn-group button {
+            padding: 14px 30px;
             border-radius: 60px;
-            font-size: 0.9rem;
+            font-size: 1rem;
             cursor: pointer;
-            transition: 0.25s ease;
-            font-weight: 500;
+            transition: 0.4s ease;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.03);
+            color: rgba(255, 255, 255, 0.6);
+            min-width: 130px;
+            backdrop-filter: blur(4px);
         }
-        .tab-btn:hover { background: rgba(255, 138, 172, 0.06); color: #fff; }
-        .tab-btn.active {
-            background: rgba(255, 138, 172, 0.12);
-            border-color: #ff8aac;
+        .music-box .btn-group .btn-yes {
+            background: linear-gradient(135deg, rgba(255, 138, 172, 0.12), rgba(192, 132, 252, 0.08));
+            border-color: rgba(255, 138, 172, 0.15);
             color: #ff8aac;
         }
-        .page { display: none; animation: fadeIn 0.3s ease; }
-        .page.active { display: block; }
-        @keyframes fadeIn {
-            0% { opacity: 0; transform: translateY(6px); }
-            100% { opacity: 1; transform: translateY(0); }
+        .music-box .btn-group .btn-yes:hover {
+            background: rgba(255, 138, 172, 0.18);
+            border-color: #ff8aac;
+            color: #fff;
+            transform: scale(1.04);
+            box-shadow: 0 0 50px rgba(255, 138, 172, 0.08);
         }
+        .music-box .btn-group .btn-no {
+            color: rgba(255, 255, 255, 0.3);
+        }
+        .music-box .btn-group .btn-no:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.7);
+            transform: scale(1.04);
+        }
+        .music-box .decor {
+            color: rgba(255, 255, 255, 0.04);
+            font-size: 0.7rem;
+            letter-spacing: 8px;
+            margin-top: 20px;
+        }
+
+        /* ===== ЗАГОЛОВОК ===== */
         h1 {
             background: linear-gradient(135deg, #ff8aac, #c084fc, #7aa9ff);
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             font-size: 2.8rem;
-            font-weight: 600;
+            font-weight: 300;
+            letter-spacing: 0px;
+            margin-bottom: 4px;
+            font-family: 'Georgia', serif;
         }
         .sub {
-            color: rgba(255, 255, 255, 0.25);
-            font-size: 0.95rem;
-            letter-spacing: 5px;
-            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 0.8rem;
+            letter-spacing: 6px;
+            margin-top: 4px;
             margin-bottom: 22px;
+            text-transform: uppercase;
+            font-weight: 300;
         }
         .counter {
             display: inline-block;
-            background: rgba(255, 138, 172, 0.08);
-            border: 1px solid rgba(255, 138, 172, 0.15);
+            background: rgba(255, 138, 172, 0.06);
+            border: 1px solid rgba(255, 138, 172, 0.08);
             color: #ff8aac;
-            font-weight: 500;
-            font-size: 0.85rem;
-            padding: 6px 24px;
+            font-weight: 300;
+            font-size: 0.8rem;
+            padding: 4px 20px;
             border-radius: 40px;
-            letter-spacing: 1px;
-            margin-bottom: 24px;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
         }
+
         #card {
-            background: rgba(0, 0, 0, 0.35);
-            border-radius: 24px;
-            padding: 48px 28px;
-            min-height: 220px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 28px;
+            padding: 42px 28px;
+            min-height: 200px;
             display: flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 28px;
-            border-left: 4px solid #ff8aac;
+            border-left: 3px solid rgba(255, 138, 172, 0.2);
+            box-shadow: inset 0 0 60px rgba(255, 138, 172, 0.02);
+            transition: 0.4s ease;
+        }
+        #card:hover {
+            border-left-color: rgba(192, 132, 252, 0.3);
         }
         #reasonText {
             color: #f2ecff;
-            font-size: 1.7rem;
-            line-height: 1.5;
+            font-size: 1.6rem;
+            line-height: 1.6;
             font-weight: 300;
             transition: opacity 0.2s ease;
+            font-family: 'Georgia', serif;
         }
+
         .actions {
             display: flex;
-            gap: 14px;
+            gap: 12px;
             justify-content: center;
             flex-wrap: wrap;
-            margin-bottom: 28px;
+            margin-bottom: 16px;
         }
         .actions button {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            color: #d6ccf0;
-            padding: 14px 34px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 12px 30px;
             border-radius: 60px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             cursor: pointer;
-            transition: 0.25s ease;
-            font-weight: 400;
+            transition: 0.4s ease;
+            font-weight: 300;
+            letter-spacing: 0.5px;
             backdrop-filter: blur(4px);
         }
         .actions button:hover {
-            background: rgba(255, 138, 172, 0.10);
-            border-color: #ff8aac;
+            background: rgba(255, 138, 172, 0.08);
+            border-color: rgba(255, 138, 172, 0.15);
             color: #fff;
             transform: scale(1.03);
+            box-shadow: 0 0 30px rgba(255, 138, 172, 0.04);
         }
+
+        .search-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .search-row input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #f2ecff;
+            padding: 10px 16px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            width: 130px;
+            text-align: center;
+            outline: none;
+            transition: 0.3s ease;
+            height: 44px;
+            font-weight: 300;
+        }
+        .search-row input:focus {
+            border-color: rgba(255, 138, 172, 0.2);
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .search-row input::placeholder {
+            color: rgba(255, 255, 255, 0.15);
+        }
+        .search-row input[type=number]::-webkit-outer-spin-button,
+        .search-row input[type=number]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .search-row input[type=number] {
+            -moz-appearance: textfield;
+            appearance: none;
+        }
+        .search-row button {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+            white-space: nowrap;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 300;
+        }
+        .search-row button:hover {
+            background: rgba(255, 138, 172, 0.08);
+            border-color: rgba(255, 138, 172, 0.15);
+            color: #fff;
+        }
+
         .carousel-wrapper {
             width: 100%;
             overflow: hidden;
-            border-radius: 16px;
+            border-radius: 20px;
             margin-bottom: 24px;
-            background: rgba(0, 0, 0, 0.2);
+            background: rgba(0, 0, 0, 0.1);
             padding: 10px 0;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.02);
         }
         .carousel-track {
             display: flex;
@@ -144,20 +325,25 @@
             height: 120px;
             width: 180px;
             object-fit: cover;
-            border-radius: 12px;
+            border-radius: 14px;
             flex-shrink: 0;
-            border: 2px solid rgba(255, 255, 255, 0.06);
-            transition: transform 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.04);
+            transition: 0.4s ease;
+            filter: brightness(0.85) saturate(0.9);
         }
         .carousel-track img:hover {
             transform: scale(1.05);
-            border-color: #ff8aac;
+            border-color: rgba(255, 138, 172, 0.15);
+            filter: brightness(1) saturate(1);
         }
         @keyframes scrollPhotos {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
         }
-        .carousel-wrapper:hover .carousel-track { animation-play-state: paused; }
+        .carousel-wrapper:hover .carousel-track {
+            animation-play-state: paused;
+        }
+
         #progressWrap {
             width: 100%;
             height: 2px;
@@ -170,258 +356,322 @@
             height: 100%;
             width: 0%;
             background: linear-gradient(90deg, #ff8aac, #c084fc, #7aa9ff);
-            transition: width 0.6s ease;
+            transition: width 0.8s ease;
+            border-radius: 10px;
         }
         .footer {
-            color: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.03);
             margin-top: 16px;
-            font-size: 0.7rem;
-            letter-spacing: 3px;
+            font-size: 0.6rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 300;
         }
-        .note-app { text-align: left; margin-top: 10px; }
-        .note-app .note-input-area {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-        }
-        .note-app .note-input-area textarea {
-            flex: 1;
-            min-height: 60px;
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            border-radius: 16px;
-            color: #f2ecff;
-            font-size: 0.95rem;
-            padding: 12px 16px;
-            font-family: inherit;
-            line-height: 1.5;
-            resize: vertical;
-            outline: none;
-            min-width: 150px;
-        }
-        .note-app .note-input-area textarea:focus {
-            border-color: #c084fc;
-            background: rgba(0, 0, 0, 0.3);
-        }
-        .note-app .note-input-area textarea::placeholder {
-            color: rgba(255, 255, 255, 0.15);
-        }
-        .note-app .note-input-area .note-add-btn {
-            background: rgba(255, 138, 172, 0.08);
-            border: 1px solid rgba(255, 138, 172, 0.15);
-            color: #ff8aac;
-            padding: 12px 24px;
-            border-radius: 60px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: 0.25s ease;
-            white-space: nowrap;
-            height: fit-content;
-            align-self: flex-end;
-        }
-        .note-app .note-input-area .note-add-btn:hover {
-            background: rgba(255, 138, 172, 0.15);
-            border-color: #ff8aac;
-        }
-        .note-app .note-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-height: 300px;
-            overflow-y: auto;
-        }
-        .note-app .note-list::-webkit-scrollbar {
-            width: 4px;
-        }
-        .note-app .note-list::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 10px;
-        }
-        .note-app .note-list::-webkit-scrollbar-thumb {
-            background: rgba(255, 138, 172, 0.2);
-            border-radius: 10px;
-        }
-        .note-item {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            border-radius: 16px;
-            padding: 14px 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            transition: 0.2s ease;
-        }
-        .note-item:hover {
-            background: rgba(255, 255, 255, 0.06);
-        }
-        .note-item .note-text {
-            color: #f2ecff;
-            font-size: 0.95rem;
-            line-height: 1.5;
-            word-break: break-word;
-            flex: 1;
-        }
-        .note-item .note-actions button {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            color: rgba(255, 255, 255, 0.3);
-            padding: 4px 12px;
-            border-radius: 30px;
-            font-size: 0.7rem;
-            cursor: pointer;
-            transition: 0.2s ease;
-        }
-        .note-item .note-actions button:hover {
-            background: rgba(255, 255, 255, 0.08);
-            color: #fff;
-        }
-        .note-item .note-actions .delete-btn:hover {
-            border-color: #ff6b6b;
-            color: #ff6b6b;
-        }
-        .note-empty {
-            color: rgba(255, 255, 255, 0.1);
-            text-align: center;
-            padding: 30px 0;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-        }
+
         @media (max-width: 640px) {
-            .container { padding: 22px 16px; }
             h1 { font-size: 2rem; }
             #reasonText { font-size: 1.2rem; }
-            #card { padding: 30px 16px; min-height: 160px; }
+            .container { padding: 22px 16px; }
+            #card { padding: 28px 16px; min-height: 150px; }
             .carousel-track img { height: 80px; width: 120px; }
-            .tab-btn { padding: 8px 16px; font-size: 0.8rem; }
-            .note-app .note-input-area { flex-direction: column; }
-            .note-app .note-input-area .note-add-btn { align-self: stretch; }
-            .note-item { flex-wrap: wrap; }
-            .note-item .note-actions { margin-top: 8px; width: 100%; justify-content: flex-end; }
+            .search-row input { width: 100px; font-size: 0.8rem; height: 38px; }
+            .search-row button { height: 38px; font-size: 0.8rem; padding: 8px 16px; }
+            .actions button { padding: 10px 20px; font-size: 0.8rem; }
+            .music-box { padding: 35px 25px; }
+            .music-box h2 { font-size: 1rem; }
+            .music-box .btn-group button { padding: 12px 22px; font-size: 0.85rem; min-width: 100px; }
+            .music-box .icon { font-size: 3rem; }
         }
         @media (max-width: 480px) {
             .container { padding: 14px 10px !important; }
-            h1 { font-size: 1.4rem !important; }
-            #reasonText { font-size: 0.95rem !important; }
-            .sub { font-size: 0.6rem !important; letter-spacing: 3px !important; }
+            h1 { font-size: 1.5rem !important; }
+            #reasonText { font-size: 1rem !important; }
+            .sub { font-size: 0.55rem !important; letter-spacing: 3px !important; }
             .counter { font-size: 0.65rem !important; padding: 4px 12px !important; }
-            .tab-btn { font-size: 0.65rem !important; padding: 6px 10px !important; }
             #card { padding: 18px 12px !important; min-height: 100px !important; }
             .actions button { font-size: 0.7rem !important; padding: 8px 14px !important; min-width: 60px !important; }
-            .carousel-track img { height: 55px !important; width: 85px !important; }
+            .search-row input { width: 80px; font-size: 0.75rem; height: 34px; padding: 6px 10px; }
+            .search-row button { height: 34px; font-size: 0.75rem; padding: 6px 12px; }
+            .carousel-track img { height: 60px !important; width: 90px !important; }
+            .music-box { padding: 25px 18px; }
+            .music-box h2 { font-size: 0.85rem; }
+            .music-box .btn-group button { padding: 10px 16px; font-size: 0.75rem; min-width: 70px; }
+            .music-box .icon { font-size: 2.2rem; }
         }
     </style>
 </head>
 <body>
 
+    <!-- ===== МОДАЛЬНОЕ ОКНО ===== -->
+    <div class="music-overlay" id="musicOverlay">
+        <div class="music-box">
+            <span class="icon">🎵</span>
+            <h2>«Каждая причина <span>звучит лучше</span> с музыкой...»</h2>
+            <div class="btn-group">
+                <button class="btn-yes" id="musicYes">✨ Включить мелодию</button>
+                <button class="btn-no" id="musicNo">🌙 Оставить тишину</button>
+            </div>
+            <div class="decor">• • •</div>
+        </div>
+    </div>
+
+    <!-- ===== ОСНОВНОЙ САЙТ ===== -->
     <div class="container">
-        <div class="tabs">
-            <button class="tab-btn active" data-page="main">💕 Главная</button>
-            <button class="tab-btn" data-page="notes">📝 Заметки</button>
-            <button class="tab-btn" data-page="wishes">🌟 Пожелания</button>
+        <h1>1001 причина</h1>
+        <div class="sub">пойти гулять со мной</div>
+
+        <div class="counter" id="counterDisplay">1 / 1001</div>
+
+        <div id="card">
+            <div id="reasonText">Нажми «Новая» ✦</div>
         </div>
 
-        <div class="page active" id="page-main">
-            <h1>1001 причина</h1>
-            <div class="sub">пойти гулять со мной</div>
-            <div class="counter" id="counterDisplay">1 / 1001</div>
-            <div id="card"><div id="reasonText">Нажми «Новая» ✦</div></div>
-            <div class="actions">
-                <button id="randomBtn">✦ Новая</button>
-                <button id="nextBtn">→ Дальше</button>
-            </div>
-            <div class="carousel-wrapper">
-                <div class="carousel-track" id="photoTrack"></div>
-            </div>
-            <div id="progressWrap"><div id="progressFill"></div></div>
-            <div class="footer">для тебя</div>
+        <div class="actions">
+            <button id="randomBtn">✦ Новая</button>
+            <button id="nextBtn">→ Дальше</button>
         </div>
 
-        <div class="page" id="page-notes">
-            <h1>📝 Заметки</h1>
-            <div class="sub">записывай свои мысли</div>
-            <div class="note-app">
-                <div class="note-input-area">
-                    <textarea id="notesInput" placeholder="Напиши заметку..."></textarea>
-                    <button class="note-add-btn" id="notesAddBtn">➕ Добавить</button>
-                </div>
-                <div class="note-list" id="notesList"></div>
-            </div>
+        <div class="search-row">
+            <input type="number" id="searchInput" placeholder="№ причины" min="1" max="1001" />
+            <button id="searchBtn">🔍 Найти</button>
         </div>
 
-        <div class="page" id="page-wishes">
-            <h1>🌟 Пожелания</h1>
-            <div class="sub">что ты хочешь мне сказать</div>
-            <div class="note-app">
-                <div class="note-input-area">
-                    <textarea id="wishesInput" placeholder="Напиши пожелание..."></textarea>
-                    <button class="note-add-btn" id="wishesAddBtn">➕ Добавить</button>
-                </div>
-                <div class="note-list" id="wishesList"></div>
-            </div>
+        <div class="carousel-wrapper">
+            <div class="carousel-track" id="photoTrack"></div>
         </div>
+
+        <div id="progressWrap">
+            <div id="progressFill"></div>
+        </div>
+        <div class="footer">для тебя</div>
     </div>
 
     <script>
         // =============================================================
-        // ⚠️ ССЫЛКА НА GOOGLE SHEETS (уже вставлена!)
+        // МУЗЫКА
         // =============================================================
-        var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxd_xQQBZyrxbTFGZ_428_Fcl_WrDzKLHL7y950_PiT6YtizkV_h-EuMI42c6eLVq5/exec';
+        var audio = new Audio('music.mp3');
+        audio.loop = true;
+        audio.volume = 0.3;
+
+        var overlay = document.getElementById('musicOverlay');
+        var musicYes = document.getElementById('musicYes');
+        var musicNo = document.getElementById('musicNo');
+
+        musicYes.addEventListener('click', function() {
+            audio.play().catch(function(e) {});
+            overlay.classList.add('hidden');
+        });
+
+        musicNo.addEventListener('click', function() {
+            overlay.classList.add('hidden');
+        });
 
         // =============================================================
         // 1001 ПРИЧИНА
         // =============================================================
         var baseReasons = [
-            "Чтобы я мог смотреть в твои глаза", "Я хочу услышать твой смех вживую",
-            "Потому что в тишине между нами рождается что-то интересное",
-            "Я хочу запомнить, как пахнут твои волосы",
-            "Чтобы мы вместе посмеялись над чем-то, что поймём только мы",
-            "Я хочу показать тебе, что я умею слушать",
-            "Потому что с тобой даже обычный день становится приключением",
-            "Я хочу увидеть, как ты смотришь на мир",
-            "Чтобы я мог сказать тебе «ты красивая» вживую",
-            "Я хочу, чтобы ты почувствовала себя самой важной на свете",
-            "Потому что я хочу узнать, что делает тебя счастливой",
-            "Я хочу держать тебя за руку и молчать",
-            "Чтобы ты увидела меня настоящего — без масок",
-            "Я хочу, чтобы ты знала: рядом с тобой я чувствую себя лучше",
-            "Потому что я хочу создать с тобой воспоминания",
-            "Я хочу слушать, как ты рассказываешь о мечтах",
-            "Чтобы мы вместе придумали секрет, который останется только у нас",
-            "Я хочу увидеть твою улыбку, когда ты поймёшь, что я серьёзно",
-            "Потому что я хочу быть тем, кто согреет тебя в холодный вечер",
-            "Я хочу, чтобы ты знала: я выбрал тебя не случайно",
-            "Чтобы мы могли говорить о важном и о пустяках",
-            "Я хочу чувствовать твоё дыхание рядом",
-            "Потому что я хочу, чтобы ты улыбнулась, вспоминая меня",
-            "Я хочу показать тебе, какой я бываю нежным",
-            "Чтобы ты поняла: я не боюсь быть уязвимым рядом с тобой",
-            "Я хочу узнать твои маленькие привычки",
-            "Потому что я хочу стать частью твоего дня",
-            "Я хочу смотреть на закат и видеть отражение твоих глаз",
-            "Чтобы мы вместе искали красивое в обычных вещах",
-            "Я хочу, чтобы ты знала: я готов ждать тебя сколько угодно",
-            "Потому что я хочу, чтобы ты была моим уютом",
-            "Я хочу, чтобы ты смеялась надо мной, а я — над собой",
-            "Чтобы я мог сказать тебе «спасибо» за то, что ты есть",
-            "Я хочу узнать, о чём ты думаешь, когда смотришь в окно",
-            "Потому что я хочу быть тем, кто заставит тебя поверить в чудо",
-            "Я хочу, чтобы ты чувствовала себя в безопасности рядом со мной",
-            "Чтобы мы вместе создали что-то, что не разрушит время",
-            "Я хочу слышать твой голос вживую",
-            "Потому что я хочу, чтобы ты знала: ты — моя лучшая мысль",
-            "Я хочу, чтобы ты улыбнулась, и мир стал ярче",
-            "Чтобы мы могли молчать вместе, и это не было странно",
-            "Я хочу, чтобы ты увидела мои глаза, когда я смотрю на тебя",
-            "Потому что я хочу быть тем, кто скажет тебе правду",
-            "Я хочу, чтобы ты запомнила этот день как начало",
-            "Чтобы мы вместе пошли туда, где нет интернета, а есть мы",
-            "Я хочу, чтобы ты знала: я горжусь тем, что я рядом с тобой",
-            "Потому что я хочу, чтобы ты была счастлива — и я стал причиной",
-            "Я хочу, чтобы ты чувствовала себя желанной и нужной",
-            "Чтобы мы вместе посмотрели на звёзды и придумали свою",
-            "Я хочу, чтобы ты знала: ты — единственная, кто заставляет меня улыбаться"
+            "Чтобы я мог смотреть в твои глаза и забывать, как дышать.",
+            "Я хочу услышать твой смех вживую — он лучше любой песни.",
+            "Потому что в тишине между нами рождается что-то интересное.",
+            "Я хочу запомнить, как пахнут твои волосы, когда мы идём рядом.",
+            "Чтобы мы вместе посмеялись над чем-то, что поймём только мы.",
+            "Я хочу показать тебе, что я умею слушать.",
+            "Потому что с тобой даже обычный день становится приключением.",
+            "Я хочу увидеть, как ты смотришь на мир — это вдохновляет.",
+            "Чтобы я мог сказать тебе «ты красивая» не в сообщении, а глядя в глаза.",
+            "Я хочу, чтобы ты почувствовала себя самой важной на свете.",
+            "Потому что я хочу узнать, что делает тебя счастливой.",
+            "Я хочу держать тебя за руку и молчать — и это будет идеально.",
+            "Чтобы ты увидела меня настоящего — без масок.",
+            "Я хочу, чтобы ты знала: рядом с тобой я чувствую себя лучше.",
+            "Потому что я хочу создать с тобой воспоминания, которые останутся.",
+            "Я хочу слушать, как ты рассказываешь о мечтах.",
+            "Чтобы мы вместе придумали секрет, который останется только у нас.",
+            "Я хочу увидеть твою улыбку, когда ты поймёшь, что я серьёзно.",
+            "Потому что я хочу быть тем, кто согреет тебя в холодный вечер.",
+            "Я хочу, чтобы ты знала: я выбрал тебя не случайно.",
+            "Чтобы мы могли говорить о важном и о пустяках — и это было ценно.",
+            "Я хочу чувствовать твоё дыхание рядом — это успокаивает.",
+            "Потому что я хочу, чтобы ты улыбнулась, вспоминая меня.",
+            "Я хочу показать тебе, какой я бываю нежным.",
+            "Чтобы ты поняла: я не боюсь быть уязвимым рядом с тобой.",
+            "Я хочу узнать твои маленькие привычки, которые никто не замечает.",
+            "Потому что я хочу стать частью твоего дня, а не просто смс.",
+            "Я хочу смотреть на закат и видеть не небо, а отражение твоих глаз.",
+            "Чтобы мы вместе искали красивое в обычных вещах.",
+            "Я хочу, чтобы ты знала: я готов ждать тебя сколько угодно.",
+            "Потому что я хочу, чтобы ты была моим уютом.",
+            "Я хочу, чтобы ты смеялась надо мной, а я — над собой.",
+            "Чтобы я мог сказать тебе «спасибо» за то, что ты есть.",
+            "Я хочу узнать, о чём ты думаешь, когда смотришь в окно.",
+            "Потому что я хочу быть тем, кто заставит тебя поверить в чудо.",
+            "Я хочу, чтобы ты чувствовала себя в безопасности рядом со мной.",
+            "Чтобы мы вместе создали что-то, что не разрушит время.",
+            "Я хочу слышать твой голос вживую — он невероятный.",
+            "Потому что я хочу, чтобы ты знала: ты — моя лучшая мысль.",
+            "Я хочу, чтобы ты улыбнулась, и мир стал ярче.",
+            "Чтобы мы могли молчать вместе, и это не было странно.",
+            "Я хочу, чтобы ты увидела мои глаза, когда я смотрю на тебя.",
+            "Потому что я хочу быть тем, кто скажет тебе правду.",
+            "Я хочу, чтобы ты запомнила этот день как начало.",
+            "Чтобы мы вместе пошли туда, где нет интернета, а есть мы.",
+            "Я хочу, чтобы ты знала: я горжусь тем, что я рядом с тобой.",
+            "Потому что я хочу, чтобы ты была счастлива — и я стал причиной.",
+            "Я хочу, чтобы ты чувствовала себя желанной и нужной.",
+            "Чтобы мы вместе посмотрели на звёзды и придумали свою.",
+            "Я хочу, чтобы ты знала: ты — единственная, кто заставляет меня улыбаться.",
+            "Потому что я хочу, чтобы наша прогулка стала началом чего-то большого.",
+            "Я хочу обнять тебя и почувствовать, что я дома.",
+            "Чтобы мы вместе потанцевали под музыку, которую никто не слышит.",
+            "Я хочу знать, какие книги ты любишь, и прочитать их все.",
+            "Потому что я хочу, чтобы ты увидела мир моими глазами.",
+            "Я хочу, чтобы ты была моим самым лучшим воспоминанием.",
+            "Чтобы мы вместе придумали нашу собственную вселенную.",
+            "Я хочу, чтобы ты знала: я думаю о тебе чаще, чем могу признаться.",
+            "Потому что я хочу, чтобы ты была моей музой.",
+            "Я хочу, чтобы ты чувствовала себя в безопасности, когда я рядом.",
+            "Чтобы мы вместе смеялись над старыми фотографиями.",
+            "Я хочу узнать, что тебя вдохновляет.",
+            "Потому что я хочу быть тем, кто будет беречь твой сон.",
+            "Я хочу, чтобы ты знала: я готов слушать тебя бесконечно.",
+            "Чтобы мы вместе нашли место, которое станет нашим.",
+            "Я хочу, чтобы ты запомнила, как я смотрю на тебя.",
+            "Потому что я хочу быть тем, кто успокоит тебя, когда тревожно.",
+            "Я хочу знать, какие фильмы заставляют тебя плакать.",
+            "Чтобы мы вместе придумали новые слова только для нас.",
+            "Я хочу, чтобы ты знала: ты — лучшее, что со мной случилось.",
+            "Потому что я хочу, чтобы ты была рядом, когда мне будет грустно.",
+            "Я хочу, чтобы ты смеялась так, чтобы слёзы текли.",
+            "Чтобы мы вместе загадали одно желание на двоих.",
+            "Я хочу, чтобы ты чувствовала себя особенной — потому что ты особенная.",
+            "Потому что я хочу, чтобы ты была частью моей истории.",
+            "Я хочу, чтобы ты знала: я не устаю думать о тебе.",
+            "Чтобы мы вместе сделали что-то безумное.",
+            "Я хочу, чтобы ты была моим якорем.",
+            "Потому что я хочу, чтобы ты улыбалась, когда думаешь обо мне.",
+            "Я хочу знать, что тебя пугает, чтобы быть рядом.",
+            "Чтобы мы вместе нашли ответы на вопросы, которые не задавали.",
+            "Я хочу, чтобы ты была моим самым счастливым днём.",
+            "Потому что я хочу, чтобы ты чувствовала себя нужной.",
+            "Я хочу, чтобы ты знала: я верю в тебя больше, чем ты сама.",
+            "Чтобы мы вместе провели день без телефонов.",
+            "Я хочу, чтобы ты запомнила запах этого вечера.",
+            "Потому что я хочу, чтобы ты была моим вдохновением.",
+            "Я хочу, чтобы ты чувствовала себя свободной рядом со мной.",
+            "Чтобы мы вместе придумали новый язык.",
+            "Я хочу, чтобы ты знала: я выбираю тебя каждый день.",
+            "Потому что я хочу, чтобы ты была счастлива просто так.",
+            "Я хочу, чтобы ты увидела, каким я становлюсь рядом с тобой.",
+            "Чтобы мы вместе спорили о глупостях и мирились.",
+            "Я хочу, чтобы ты была моей самой любимой привычкой.",
+            "Потому что я хочу, чтобы ты знала: ты — моя сила.",
+            "Я хочу, чтобы ты чувствовала себя красивой — потому что ты красивая.",
+            "Чтобы мы вместе молчали и понимали друг друга.",
+            "Я хочу, чтобы ты была моим самым тёплым воспоминанием.",
+            "Потому что я хочу, чтобы ты была первой, кого я вижу утром.",
+            "Я хочу, чтобы ты знала: я благодарен за каждый момент с тобой.",
+            "Чтобы мы вместе нашли что-то, что потеряли.",
+            "Я хочу, чтобы ты была моим самым большим счастьем.",
+            "Потому что я хочу, чтобы ты улыбалась, глядя на меня.",
+            "Я хочу, чтобы ты знала: ты — моя самая любимая история.",
+            "Чтобы я мог просыпаться и знать, что ты есть на этом свете.",
+            "Я хочу, чтобы ты была моей самой любимой историей.",
+            "Потому что с тобой я верю, что чудеса существуют.",
+            "Я хочу, чтобы ты знала: я буду помнить тебя всегда.",
+            "Чтобы мы вместе смотрели на дождь и не боялись промокнуть.",
+            "Я хочу, чтобы ты была моим первым и последним мыслями за день.",
+            "Потому что я хочу, чтобы ты была со мной в самые важные моменты.",
+            "Я хочу, чтобы ты знала: ты делаешь меня лучше.",
+            "Чтобы мы вместе смеялись над ошибками и не боялись их.",
+            "Я хочу, чтобы ты чувствовала моё внимание даже на расстоянии.",
+            "Потому что я хочу, чтобы ты была моим самым большим достижением.",
+            "Я хочу, чтобы ты знала: я горжусь тем, что я рядом с тобой.",
+            "Чтобы мы вместе создали мир, где есть только мы.",
+            "Я хочу, чтобы ты была моим вдохновением каждый день.",
+            "Потому что я хочу, чтобы ты была счастлива просто потому, что я рядом.",
+            "Я хочу, чтобы ты знала: ты — самая красивая девушка на свете.",
+            "Чтобы мы вместе путешествовали и искали приключения.",
+            "Я хочу, чтобы ты была моей самой любимой песней.",
+            "Потому что я хочу, чтобы ты знала: я всегда буду рядом.",
+            "Я хочу, чтобы ты чувствовала себя любимой каждый день.",
+            "Чтобы мы вместе смотрели на мир и улыбались.",
+            "Я хочу, чтобы ты была моей самой лучшей подругой.",
+            "Потому что я хочу, чтобы ты знала: ты — моя вселенная.",
+            "Я хочу, чтобы ты чувствовала себя в безопасности в моих руках.",
+            "Чтобы мы вместе мечтали и верили в свои мечты.",
+            "Я хочу, чтобы ты знала: ты — моя самая большая радость.",
+            "Я хочу, чтобы ты чувствовала себя самой желанной.",
+            "Чтобы мы вместе создали дом, где будет уютно.",
+            "Я хочу, чтобы ты знала: ты — моя самая большая радость.",
+            "Потому что я хочу, чтобы ты была счастлива каждый день.",
+            "Я хочу, чтобы ты чувствовала себя самой красивой.",
+            "Чтобы мы вместе вырастили воспоминания.",
+            "Я хочу, чтобы ты знала: ты — моя судьба.",
+            "Потому что я хочу, чтобы ты была моей лучшей подругой.",
+            "Я хочу, чтобы ты чувствовала себя нужной каждый день.",
+            "Чтобы мы вместе состарились и держались за руки.",
+            "Я хочу, чтобы ты знала: ты — моя самая большая любовь.",
+            "Потому что я хочу, чтобы ты была счастлива со мной.",
+            "Я хочу, чтобы ты чувствовала себя любимой и желанной.",
+            "Чтобы мы вместе жили долго и счастливо.",
+            "Я хочу, чтобы ты знала: ты — моя половинка.",
+            "Потому что я хочу, чтобы ты была моей музой.",
+            "Я хочу, чтобы ты чувствовала себя особенной каждый день.",
+            "Чтобы мы вместе создали что-то настоящее.",
+            "Я хочу, чтобы ты знала: ты — моё всё.",
+            "Потому что я хочу, чтобы ты была моим самым большим счастьем.",
+            "Я хочу, чтобы ты чувствовала себя самой красивой.",
+            "Чтобы мы вместе жили в гармонии и любви.",
+            "Я хочу, чтобы ты знала: ты — моя самая большая мечта.",
+            "Потому что я хочу, чтобы ты была моей спутницей жизни.",
+            "Я хочу, чтобы ты чувствовала себя в безопасности в моих объятиях.",
+            "Чтобы мы вместе путешествовали по миру.",
+            "Я хочу, чтобы ты знала: я буду рядом с тобой всегда.",
+            "Потому что я хочу, чтобы ты была моей лучшей подругой.",
+            "Я хочу, чтобы ты чувствовала себя любимой каждый день.",
+            "Чтобы мы вместе смеялись и радовались жизни.",
+            "Я хочу, чтобы ты знала: ты — моя самая большая ценность.",
+            "Потому что я хочу, чтобы ты была моей единственной.",
+            "Я хочу, чтобы ты чувствовала себя счастливой и свободной.",
+            "Чтобы мы вместе строили планы на будущее.",
+            "Я хочу, чтобы ты знала: ты — моё вдохновение.",
+            "Потому что я хочу, чтобы ты была моей музой.",
+            "Я хочу, чтобы ты чувствовала себя любимой и желанной.",
+            "Чтобы мы вместе создали дом, полный любви.",
+            "Я хочу, чтобы ты знала: я всегда буду рядом.",
+            "Потому что я хочу, чтобы ты была моей семьёй.",
+            "Я хочу, чтобы ты чувствовала себя счастливой каждый день.",
+            "Чтобы мы вместе пережили всё и стали сильнее.",
+            "Я хочу, чтобы ты знала: ты — моя самая большая любовь.",
+            "Потому что я хочу, чтобы ты была моей спутницей жизни.",
+            "Я хочу, чтобы ты чувствовала себя в безопасности в моих руках.",
+            "Чтобы мы вместе путешествовали и искали приключения.",
+            "Я хочу, чтобы ты знала: ты — моя самая красивая мечта.",
+            "Потому что я хочу, чтобы ты была моей спутницей жизни.",
+            "Я хочу, чтобы ты чувствовала себя в безопасности в моих объятиях.",
+            "Чтобы мы вместе путешествовали по миру.",
+            "Я хочу, чтобы ты знала: я буду рядом с тобой всегда.",
+            "Потому что я хочу, чтобы ты была моей лучшей подругой.",
+            "Я хочу, чтобы ты чувствовала себя любимой каждый день.",
+            "Чтобы мы вместе смеялись и радовались жизни.",
+            "Я хочу, чтобы ты знала: ты — моя самая большая ценность.",
+            "Потому что я хочу, чтобы ты была моей единственной.",
+            "Я хочу, чтобы ты чувствовала себя счастливой и свободной.",
+            "Чтобы мы вместе строили планы на будущее.",
+            "Я хочу, чтобы ты знала: ты — моё вдохновение.",
+            "Потому что я хочу, чтобы ты была моей музой.",
+            "Я хочу, чтобы ты чувствовала себя любимой и желанной.",
+            "Чтобы мы вместе создали дом, полный любви.",
+            "Я хочу, чтобы ты знала: я всегда буду рядом.",
+            "Потому что я хочу, чтобы ты была моей семьёй.",
+            "Я хочу, чтобы ты чувствовала себя счастливой каждый день.",
+            "Чтобы мы вместе пережили всё и стали сильнее.",
+            "Я хочу, чтобы ты знала: ты — моя самая большая любовь.",
+            "Потому что я хочу, чтобы ты была моей спутницей жизни.",
+            "Я хочу, чтобы ты чувствовала себя в безопасности в моих руках.",
+            "Чтобы мы вместе путешествовали и искали приключения.",
+            "Я хочу, чтобы ты знала: ты — моя самая красивая мечта."
         ];
 
         var prefixes = [
@@ -466,12 +716,14 @@
         }
 
         // =============================================================
-        // ЛОГИКА ПРИЧИН
+        // ЛОГИКА
         // =============================================================
         var currentIndex = 0;
         var reasonText = document.getElementById('reasonText');
         var counterDisplay = document.getElementById('counterDisplay');
         var progressFill = document.getElementById('progressFill');
+        var searchInput = document.getElementById('searchInput');
+        var searchBtn = document.getElementById('searchBtn');
 
         function showReason(index) {
             var safe = index % finalReasons.length;
@@ -480,7 +732,10 @@
             counterDisplay.textContent = (safe + 1) + ' / ' + finalReasons.length;
             progressFill.style.width = ((safe + 1) / finalReasons.length * 100) + '%';
             reasonText.style.opacity = '0';
-            setTimeout(function() { reasonText.style.opacity = '1'; }, 140);
+            setTimeout(function() {
+                reasonText.style.opacity = '1';
+            }, 140);
+            searchInput.value = '';
         }
 
         document.getElementById('randomBtn').addEventListener('click', function() {
@@ -491,151 +746,22 @@
             showReason((currentIndex + 1) % finalReasons.length);
         });
 
-        // =============================================================
-        // ВКЛАДКИ
-        // =============================================================
-        var tabBtns = document.querySelectorAll('.tab-btn');
-        var pages = {
-            main: document.getElementById('page-main'),
-            notes: document.getElementById('page-notes'),
-            wishes: document.getElementById('page-wishes')
-        };
-
-        for (var i = 0; i < tabBtns.length; i++) {
-            tabBtns[i].addEventListener('click', function() {
-                for (var j = 0; j < tabBtns.length; j++) {
-                    tabBtns[j].classList.remove('active');
-                }
-                this.classList.add('active');
-                for (var key in pages) {
-                    pages[key].classList.remove('active');
-                }
-                var pageId = this.dataset.page;
-                pages[pageId].classList.add('active');
-            });
-        }
-
-        // =============================================================
-        // ОТПРАВКА В GOOGLE SHEETS
-        // =============================================================
-        async function sendToGoogleSheets(type, text) {
-            try {
-                var response = await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ type: type, text: text })
-                });
-                return true;
-            } catch (error) {
-                console.error('Ошибка отправки:', error);
-                return false;
-            }
-        }
-
-        // =============================================================
-        // ЗАМЕТКИ
-        // =============================================================
-        var notesData = [];
-
-        function renderNotes() {
-            var list = document.getElementById('notesList');
-            if (notesData.length === 0) {
-                list.innerHTML = '<div class="note-empty">📝 Нет заметок. Напиши что-нибудь!</div>';
+        function searchByNumber() {
+            var num = parseInt(searchInput.value);
+            if (!num || num < 1 || num > finalReasons.length) {
                 return;
             }
-            var html = '';
-            for (var i = 0; i < notesData.length; i++) {
-                var n = notesData[i];
-                html += '<div class="note-item">';
-                html += '<div class="note-text">' + n.text + '</div>';
-                html += '<div class="note-actions"><button class="delete-btn" onclick="deleteNote(' + i + ')">🗑️</button></div>';
-                html += '</div>';
-            }
-            list.innerHTML = html;
+            var index = num - 1;
+            showReason(index);
         }
 
-        async function addNote() {
-            var input = document.getElementById('notesInput');
-            var text = input.value.trim();
-            if (!text) return;
-
-            var success = await sendToGoogleSheets('note', text);
-            if (success) {
-                notesData.push({ text: text });
-                input.value = '';
-                renderNotes();
-            } else {
-                alert('Не удалось сохранить заметку. Проверь интернет.');
-            }
-        }
-
-        window.deleteNote = function(index) {
-            notesData.splice(index, 1);
-            renderNotes();
-        };
-
-        document.getElementById('notesAddBtn').addEventListener('click', addNote);
-        document.getElementById('notesInput').addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                addNote();
+        searchBtn.addEventListener('click', searchByNumber);
+        searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                searchByNumber();
             }
         });
 
-        // =============================================================
-        // ПОЖЕЛАНИЯ
-        // =============================================================
-        var wishesData = [];
-
-        function renderWishes() {
-            var list = document.getElementById('wishesList');
-            if (wishesData.length === 0) {
-                list.innerHTML = '<div class="note-empty">🌟 Нет пожеланий. Напиши что хочешь!</div>';
-                return;
-            }
-            var html = '';
-            for (var i = 0; i < wishesData.length; i++) {
-                var w = wishesData[i];
-                html += '<div class="note-item">';
-                html += '<div class="note-text">' + w.text + '</div>';
-                html += '<div class="note-actions"><button class="delete-btn" onclick="deleteWish(' + i + ')">🗑️</button></div>';
-                html += '</div>';
-            }
-            list.innerHTML = html;
-        }
-
-        async function addWish() {
-            var input = document.getElementById('wishesInput');
-            var text = input.value.trim();
-            if (!text) return;
-
-            var success = await sendToGoogleSheets('wish', text);
-            if (success) {
-                wishesData.push({ text: text });
-                input.value = '';
-                renderWishes();
-            } else {
-                alert('Не удалось сохранить пожелание. Проверь интернет.');
-            }
-        }
-
-        window.deleteWish = function(index) {
-            wishesData.splice(index, 1);
-            renderWishes();
-        };
-
-        document.getElementById('wishesAddBtn').addEventListener('click', addWish);
-        document.getElementById('wishesInput').addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                addWish();
-            }
-        });
-
-        // =============================================================
-        // СТАРТ
-        // =============================================================
         if (finalReasons.length > 0) {
             showReason(0);
         }
